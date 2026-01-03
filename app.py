@@ -2,6 +2,7 @@ from flask import Flask, render_template, jsonify
 import pymysql
 import os
 from datetime import datetime
+import socket
 
 app = Flask(__name__)
 
@@ -88,8 +89,8 @@ def index():
         
         count = result[0] if result else 0
         last_updated = result[1] if result else datetime.now()
-        
-        return render_template('index.html', count=count, last_updated=last_updated)
+        hostname = socket.gethostname()
+        return render_template('index.html', count=count, last_updated=last_updated, hostname=hostname)
     except Exception as e:
         return f"Error: {str(e)}", 500
 
