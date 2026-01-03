@@ -5,22 +5,46 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# Database configuration from environment variables
-DB_CONFIG = {
-    'host': os.environ.get('DB_HOST', '192.168.50.113'),
-    'user': os.environ.get('DB_USER', 'testuser'),
-    'password': os.environ.get('DB_PASSWORD', 'testpass'),
-    'database': os.environ.get('DB_NAME', 'counterdb_test'),
-    'port': int(os.environ.get('DB_PORT', 3306))
-}
+DB_HOST = os.environ.get('DB_HOST', 'database-1.cnsw2kco66nr.ap-northeast-2.rds.amazonaws.com')
+DB_USER = os.environ.get('DB_USER', 'admin')
+DB_PASSWORD = os.environ.get('DB_PASSWORD', 'yahoo223')
+DB_NAME = os.environ.get('DB_NAME', 'counterdb_test')
+DB_PORT = int(os.environ.get('DB_PORT', 3306))
+
+def get_server_connection():
+    """Connect to MySQL server (NO database)"""
+    return pymysql.connect(
+        host=DB_HOST,
+        user=DB_USER,
+        password=DB_PASSWORD,
+        port=DB_PORT,
+        autocommit=True
+    )
+
 
 def get_db_connection():
-    """Create database connection"""
-    return pymysql.connect(**DB_CONFIG)
+    """Connect to specific database"""
+    return pymysql.connect(
+        host=DB_HOST,
+        user=DB_USER,
+        password=DB_PASSWORD,
+        database=DB_NAME,
+        port=DB_PORT
+    )
 
 def init_db():
     """Initialize database and create table if not exists"""
     try:
+        # Connect without DB
+        conn = get_server_connection()
+        cursor = conn.cursor()
+
+        # Create database if missing
+        cursor.execute(f"CREATE DATABASE IF NOT EXISTS `{DB_NAME}`")
+        cursor.close()
+        conn.close()
+
+        #  Connect to DB
         conn = get_db_connection()
         cursor = conn.cursor()
         
