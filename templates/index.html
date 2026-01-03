@@ -109,14 +109,14 @@
       <div class="info">
         This counter increments every time the page is refreshed.<br />
         The count is stored in an AWS RDS MySQL database.
-        Internal Server: {{hostname}}
       </div>
 
       <button class="refresh-btn" onclick="location.reload()">
         Refresh Page
       </button>
 
-      <div class="timestamp">Last updated: {{ last_updated }}</div>
+      <div class="timestamp">Last updated: {{ last_updated }}
+      <div class="timestamp"> {{hostname}} </div>
     </div>
   </body>
 </html>
