@@ -8,7 +8,8 @@ yum install -y python3 python3-pip
 
 # Install application dependencies
 pip3 install -r requirements.txt
-
+# Initialize Database
+python3 init_db.py
 # Set proper permissions
 chown -R ec2-user:ec2-user /home/ec2-user/flask-app
 chmod +x scripts/*.sh

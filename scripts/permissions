@@ -1,0 +1,70 @@
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "StatementWithAllResource",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:DescribeInstances",
+                "elasticloadbalancing:DescribeTargetGroupAttributes",
+                "elasticloadbalancing:DescribeTargetGroups",
+                "elasticloadbalancing:DescribeTargetHealth",
+                "ssm:CancelCommand",
+                "ssm:DescribeInstanceInformation",
+                "ssm:ListCommandInvocations"
+            ],
+            "Resource": [
+                "*"
+            ]
+        },
+        {
+            "Sid": "StatementForLogs",
+            "Effect": "Allow",
+            "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents"
+            ],
+            "Resource": [
+                "arn:aws:logs:ap-northeast-2:851454408796:log-group:/aws/codepipeline/{{pipelineName}}:*"
+            ]
+        },
+        {
+            "Sid": "StatementForElasticloadbalancing",
+            "Effect": "Allow",
+            "Action": [
+                "elasticloadbalancing:DeregisterTargets",
+                "elasticloadbalancing:RegisterTargets"
+            ],
+            "Resource": [
+                "arn:aws:elasticloadbalancing:ap-northeast-2:851454408796:targetgroup/[[targetGroupName]]/*"
+            ]
+        },
+        {
+            "Sid": "StatementForSsmOnTaggedInstances",
+            "Effect": "Allow",
+            "Action": [
+                "ssm:SendCommand"
+            ],
+            "Resource": [
+                "arn:aws:ec2:ap-northeast-2:851454408796:instance/*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceTag/{{tagKey}}": "{{tagValue}}"
+                }
+            }
+        },
+        {
+            "Sid": "StatementForSsmApprovedDocuments",
+            "Effect": "Allow",
+            "Action": [
+                "ssm:SendCommand"
+            ],
+            "Resource": [
+                "arn:aws:ssm:us-east-1::document/AWS-RunPowerShellScript",
+                "arn:aws:ssm:us-east-1::document/AWS-RunShellScript"
+            ]
+        }
+    ]
+}
