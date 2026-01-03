@@ -23,10 +23,10 @@ After=network.target
 Type=simple
 User=ec2-user
 WorkingDirectory=/home/ec2-user/flask-app
-Environment="DB_HOST=REPLACE_WITH_RDS_ENDPOINT"
+Environment="DB_HOST=database-1.cnsw2kco66nr.ap-northeast-2.rds.amazonaws.com"
 Environment="DB_USER=admin"
-Environment="DB_PASSWORD=REPLACE_WITH_PASSWORD"
-Environment="DB_NAME=counterdb"
+Environment="DB_PASSWORD=yahoo223"
+Environment="DB_NAME=database-1
 Environment="DB_PORT=3306"
 ExecStart=/usr/local/bin/gunicorn --bind 0.0.0.0:5000 --workers 4 app:app
 Restart=always
