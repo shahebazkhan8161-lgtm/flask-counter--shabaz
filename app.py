@@ -6,7 +6,7 @@ import socket
 
 app = Flask(__name__)
 
-DB_HOST = os.environ.get('DB_HOST', 'database-1.cbe2gygsmul2.ap-southeast-2.rds.amazonaws.com')
+DB_HOST = os.environ.get('DB_HOST', 'database-1.cdcu2sasmlia.ap-northeast-3.rds.amazonaws.com')
 DB_USER = os.environ.get('DB_USER', 'admin')
 DB_PASSWORD = os.environ.get('DB_PASSWORD', 'yahoo223')
 DB_NAME = os.environ.get('DB_NAME', 'counterdb_test')

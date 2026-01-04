@@ -24,7 +24,7 @@ After=network.target
 Type=simple
 User=ec2-user
 WorkingDirectory=/home/ec2-user/flask-app
-Environment="DB_HOST=database-1.cbe2gygsmul2.ap-southeast-2.rds.amazonaws.com"
+Environment="DB_HOST=database-1.cdcu2sasmlia.ap-northeast-3.rds.amazonaws.com"
 Environment="DB_USER=admin"
 Environment="DB_PASSWORD=yahoo223"
 Environment="DB_NAME=counterdb_test"
