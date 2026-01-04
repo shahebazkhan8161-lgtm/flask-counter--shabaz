@@ -26,18 +26,7 @@
                 "logs:PutLogEvents"
             ],
             "Resource": [
-                "arn:aws:logs:ap-northeast-2:851454408796:log-group:/aws/codepipeline/{{pipelineName}}:*"
-            ]
-        },
-        {
-            "Sid": "StatementForElasticloadbalancing",
-            "Effect": "Allow",
-            "Action": [
-                "elasticloadbalancing:DeregisterTargets",
-                "elasticloadbalancing:RegisterTargets"
-            ],
-            "Resource": [
-                "arn:aws:elasticloadbalancing:ap-northeast-2:851454408796:targetgroup/[[targetGroupName]]/*"
+                "arn:aws:logs:ap-northeast-2:851454408796:log-group:/aws/codepipeline/mudassar_flask:*"
             ]
         },
         {
@@ -48,12 +37,7 @@
             ],
             "Resource": [
                 "arn:aws:ec2:ap-northeast-2:851454408796:instance/*"
-            ],
-            "Condition": {
-                "StringEquals": {
-                    "aws:ResourceTag/{{tagKey}}": "{{tagValue}}"
-                }
-            }
+            ]
         },
         {
             "Sid": "StatementForSsmApprovedDocuments",
@@ -62,8 +46,8 @@
                 "ssm:SendCommand"
             ],
             "Resource": [
-                "arn:aws:ssm:us-east-1::document/AWS-RunPowerShellScript",
-                "arn:aws:ssm:us-east-1::document/AWS-RunShellScript"
+                "arn:aws:ssm:ap-northeast-2::document/AWS-RunPowerShellScript",
+                "arn:aws:ssm:ap-northeast-2::document/AWS-RunShellScript"
             ]
         }
     ]
